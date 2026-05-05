@@ -3,6 +3,11 @@
 > Status: alpha. Functional on aarch64 macOS (native) and x86_64 (validated via Rosetta).
 > 9 hotswap integration tests + 8 unit tests passing on both architectures.
 > Linux paths are believed-good (same code) but not yet exercised on real Linux hardware.
+>
+> See `examples/redefine.rs` for a minimal redefine demo and
+> `examples/live_demo.rs` for an interactive demo (worker thread runs a
+> JIT'd `tick(x)` function while stdin commands trigger live redefinition —
+> the pattern cg_clif's `--enc-jit` mode will adopt).
 
 ## Motivation
 
