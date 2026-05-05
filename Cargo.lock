@@ -889,6 +889,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "cranelift-hotswap"
+version = "0.132.0"
+dependencies = [
+ "anyhow",
+ "cranelift",
+ "cranelift-codegen",
+ "cranelift-control",
+ "cranelift-entity",
+ "cranelift-frontend",
+ "cranelift-module",
+ "cranelift-native",
+ "libc",
+ "log",
+ "memmap2",
+ "region",
+ "target-lexicon",
+ "wasmtime-internal-jit-icache-coherence",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
 name = "cranelift-interpreter"
 version = "0.132.0"
 dependencies = [

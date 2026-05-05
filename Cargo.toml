@@ -154,6 +154,7 @@ opt-level = 0
 resolver = '2'
 members = [
   "cranelift",
+  "cranelift/hotswap",
   "cranelift/assembler-x64/fuzz",
   "cranelift/isle/fuzz",
   "cranelift/isle/islec",
@@ -310,6 +311,7 @@ cranelift-reader = { path = "cranelift/reader", version = "0.132.0" }
 cranelift-filetests = { path = "cranelift/filetests" }
 cranelift-object = { path = "cranelift/object", version = "0.132.0" }
 cranelift-jit = { path = "cranelift/jit", version = "0.132.0" }
+cranelift-hotswap = { path = "cranelift/hotswap", version = "0.132.0" }
 cranelift-fuzzgen = { path = "cranelift/fuzzgen" }
 cranelift-bforest = { path = "cranelift/bforest", version = "0.132.0" }
 cranelift-bitset = { path = "cranelift/bitset", version = "0.132.0" }
