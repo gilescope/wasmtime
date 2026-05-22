@@ -42,14 +42,8 @@ fn build_isa() -> cranelift_codegen::isa::OwnedTargetIsa {
 
 /// IR builder for a 1-arg i64 -> i64 function performing `op` between the
 /// argument and a constant.
-fn build_op(
-    func_id: FuncId,
-    sig: ir::Signature,
-    op: BinOp,
-    k: i64,
-) -> ir::Function {
-    let mut func =
-        ir::Function::with_name_signature(UserFuncName::user(0, func_id.as_u32()), sig);
+fn build_op(func_id: FuncId, sig: ir::Signature, op: BinOp, k: i64) -> ir::Function {
+    let mut func = ir::Function::with_name_signature(UserFuncName::user(0, func_id.as_u32()), sig);
     let mut fctx = FunctionBuilderContext::new();
     {
         let mut bcx = FunctionBuilder::new(&mut func, &mut fctx);

@@ -55,9 +55,10 @@ impl SideTable {
     /// Allocate a new empty side table. No chunks are allocated until the
     /// first slot in each chunk is touched.
     pub fn new() -> Self {
-        let chunks: Box<[AtomicPtr<Chunk>; MAX_CHUNKS]> = Box::new(std::array::from_fn(|_| {
-            AtomicPtr::new(std::ptr::null_mut())
-        }));
+        let chunks: Box<[AtomicPtr<Chunk>; MAX_CHUNKS]> =
+            Box::new(std::array::from_fn(
+                |_| AtomicPtr::new(std::ptr::null_mut()),
+            ));
         Self { chunks }
     }
 
@@ -78,8 +79,7 @@ impl SideTable {
         if chunk_ptr.is_null() {
             // Allocate a fresh chunk and CAS-install it. If we lose the race,
             // free our losing allocation and use the winner.
-            let fresh: Box<Chunk> =
-                Box::new(std::array::from_fn(|_| AtomicU64::new(0)));
+            let fresh: Box<Chunk> = Box::new(std::array::from_fn(|_| AtomicU64::new(0)));
             let fresh_raw = Box::into_raw(fresh);
             match cell.compare_exchange(
                 std::ptr::null_mut(),
@@ -174,7 +174,10 @@ mod tests {
         t.store(7, 1);
         t.store(99, 2); // forces a different chunk to allocate
         let a2 = t.slot_ptr(7);
-        assert_eq!(a1, a2, "slot pointer for funcid 7 changed after another chunk was allocated");
+        assert_eq!(
+            a1, a2,
+            "slot pointer for funcid 7 changed after another chunk was allocated"
+        );
     }
 
     #[test]

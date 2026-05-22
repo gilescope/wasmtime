@@ -21,10 +21,7 @@ fn build_const_add_ir(
     sig: ir::Signature,
     k: i32,
 ) -> ir::Function {
-    let mut func = ir::Function::with_name_signature(
-        UserFuncName::user(0, func_id.as_u32()),
-        sig,
-    );
+    let mut func = ir::Function::with_name_signature(UserFuncName::user(0, func_id.as_u32()), sig);
     let mut fctx = FunctionBuilderContext::new();
     {
         let mut bcx = FunctionBuilder::new(&mut func, &mut fctx);
@@ -54,10 +51,7 @@ fn build_isa() -> cranelift_codegen::isa::OwnedTargetIsa {
 /// Build an `add(a, b) -> a+b` cranelift IR function for `func_id` with the
 /// given (i32, i32) -> i32 signature.
 fn build_add_ir(func_id: cranelift_module::FuncId, sig: ir::Signature) -> ir::Function {
-    let mut func = ir::Function::with_name_signature(
-        UserFuncName::user(0, func_id.as_u32()),
-        sig,
-    );
+    let mut func = ir::Function::with_name_signature(UserFuncName::user(0, func_id.as_u32()), sig);
     let mut fctx = FunctionBuilderContext::new();
     {
         let mut bcx = FunctionBuilder::new(&mut func, &mut fctx);
@@ -75,10 +69,7 @@ fn build_add_ir(func_id: cranelift_module::FuncId, sig: ir::Signature) -> ir::Fu
 }
 
 fn build_mul_ir(func_id: cranelift_module::FuncId, sig: ir::Signature) -> ir::Function {
-    let mut func = ir::Function::with_name_signature(
-        UserFuncName::user(0, func_id.as_u32()),
-        sig,
-    );
+    let mut func = ir::Function::with_name_signature(UserFuncName::user(0, func_id.as_u32()), sig);
     let mut fctx = FunctionBuilderContext::new();
     {
         let mut bcx = FunctionBuilder::new(&mut func, &mut fctx);
@@ -96,10 +87,7 @@ fn build_mul_ir(func_id: cranelift_module::FuncId, sig: ir::Signature) -> ir::Fu
 }
 
 fn build_sub_ir(func_id: cranelift_module::FuncId, sig: ir::Signature) -> ir::Function {
-    let mut func = ir::Function::with_name_signature(
-        UserFuncName::user(0, func_id.as_u32()),
-        sig,
-    );
+    let mut func = ir::Function::with_name_signature(UserFuncName::user(0, func_id.as_u32()), sig);
     let mut fctx = FunctionBuilderContext::new();
     {
         let mut bcx = FunctionBuilder::new(&mut func, &mut fctx);
@@ -246,8 +234,7 @@ fn stress_concurrent_callers_with_redefines() {
             // SAFETY: entry_addr points at a fixed trampoline whose target
             // (the slot's body pointer) may change atomically. The
             // trampoline itself is fixed code at a fixed address.
-            let f: extern "C" fn(i32) -> i32 =
-                unsafe { mem::transmute::<usize, _>(entry_addr) };
+            let f: extern "C" fn(i32) -> i32 = unsafe { mem::transmute::<usize, _>(entry_addr) };
             while !stop.load(Ordering::Relaxed) {
                 let r = f(10);
                 calls.fetch_add(1, Ordering::Relaxed);
@@ -278,9 +265,7 @@ fn stress_concurrent_callers_with_redefines() {
 
     let total_calls = calls.load(Ordering::Relaxed);
     let bad_calls = bad.load(Ordering::Relaxed);
-    println!(
-        "stress: {total_calls} calls, {redefines} redefines, {bad_calls} bad results"
-    );
+    println!("stress: {total_calls} calls, {redefines} redefines, {bad_calls} bad results");
     assert!(
         total_calls > 1_000,
         "should have executed many calls, got {total_calls}"
@@ -449,10 +434,7 @@ fn redefine_recursive_function() {
 
     // Build the recursive factorial.
     let mut ctx = module.make_context();
-    ctx.func = ir::Function::with_name_signature(
-        UserFuncName::user(0, fid.as_u32()),
-        sig.clone(),
-    );
+    ctx.func = ir::Function::with_name_signature(UserFuncName::user(0, fid.as_u32()), sig.clone());
     let mut fctx = FunctionBuilderContext::new();
     {
         let mut bcx = FunctionBuilder::new(&mut ctx.func, &mut fctx);
@@ -497,10 +479,8 @@ fn redefine_recursive_function() {
     assert_eq!(f(10), 3_628_800);
 
     // Redefine fact to ignore its argument and return 99.
-    let mut new_fact = ir::Function::with_name_signature(
-        UserFuncName::user(0, fid.as_u32()),
-        sig.clone(),
-    );
+    let mut new_fact =
+        ir::Function::with_name_signature(UserFuncName::user(0, fid.as_u32()), sig.clone());
     let mut fctx2 = FunctionBuilderContext::new();
     {
         let mut bcx = FunctionBuilder::new(&mut new_fact, &mut fctx2);
@@ -582,19 +562,15 @@ fn redefine_one_of_a_mutually_recursive_pair() {
 
     // Define is_even.
     let mut ctx = module.make_context();
-    ctx.func = ir::Function::with_name_signature(
-        UserFuncName::user(0, even_id.as_u32()),
-        sig.clone(),
-    );
+    ctx.func =
+        ir::Function::with_name_signature(UserFuncName::user(0, even_id.as_u32()), sig.clone());
     build_pair_branch(&mut ctx.func, odd_id, &mut module, 1);
     module.define_function(even_id, &mut ctx).unwrap();
     module.clear_context(&mut ctx);
 
     // Define is_odd.
-    ctx.func = ir::Function::with_name_signature(
-        UserFuncName::user(0, odd_id.as_u32()),
-        sig.clone(),
-    );
+    ctx.func =
+        ir::Function::with_name_signature(UserFuncName::user(0, odd_id.as_u32()), sig.clone());
     build_pair_branch(&mut ctx.func, even_id, &mut module, 0);
     module.define_function(odd_id, &mut ctx).unwrap();
     module.clear_context(&mut ctx);
@@ -614,10 +590,8 @@ fn redefine_one_of_a_mutually_recursive_pair() {
     assert_eq!(is_odd(8), 0);
 
     // Redefine is_even to always return 99 (regardless of input).
-    let mut new_even = ir::Function::with_name_signature(
-        UserFuncName::user(0, even_id.as_u32()),
-        sig.clone(),
-    );
+    let mut new_even =
+        ir::Function::with_name_signature(UserFuncName::user(0, even_id.as_u32()), sig.clone());
     let mut fctx2 = FunctionBuilderContext::new();
     {
         let mut bcx = FunctionBuilder::new(&mut new_even, &mut fctx2);

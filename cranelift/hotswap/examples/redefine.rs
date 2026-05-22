@@ -22,18 +22,11 @@ fn build_isa() -> cranelift_codegen::isa::OwnedTargetIsa {
 
 /// Build IR for `f(a, b) -> a OP b` where OP is supplied by the caller via
 /// the `op` closure (e.g. `|bcx, a, b| bcx.ins().iadd(a, b)`).
-fn build_binop_ir<F>(
-    func_id: FuncId,
-    sig: ir::Signature,
-    op: F,
-) -> ir::Function
+fn build_binop_ir<F>(func_id: FuncId, sig: ir::Signature, op: F) -> ir::Function
 where
     F: FnOnce(&mut FunctionBuilder, ir::Value, ir::Value) -> ir::Value,
 {
-    let mut func = ir::Function::with_name_signature(
-        UserFuncName::user(0, func_id.as_u32()),
-        sig,
-    );
+    let mut func = ir::Function::with_name_signature(UserFuncName::user(0, func_id.as_u32()), sig);
     let mut fctx = FunctionBuilderContext::new();
     {
         let mut bcx = FunctionBuilder::new(&mut func, &mut fctx);

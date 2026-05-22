@@ -5,9 +5,7 @@
 
 use crate::builder::{JITBuilder, SendWrapper};
 use crate::compiled_blob::CompiledBlob;
-use crate::memory::{
-    BranchProtection, JITMemoryKind, JITMemoryProvider, SystemMemoryProvider,
-};
+use crate::memory::{BranchProtection, JITMemoryKind, JITMemoryProvider, SystemMemoryProvider};
 use crate::side_table::SideTable;
 use crate::trampoline::{self, TRAMPOLINE_ALIGN};
 use cranelift_codegen::binemit::Reloc;
@@ -554,16 +552,16 @@ impl Module for JITModule {
 
         self.compiled_data_objects[id] = Some(match *init {
             Init::Uninitialized => panic!("data is not initialized yet"),
-            Init::Zeros { size } => CompiledBlob::new_zeroed(
-                &mut *self.memory,
-                size.max(1),
-                align,
-                relocs,
-                kind,
-            )?,
+            Init::Zeros { size } => {
+                CompiledBlob::new_zeroed(&mut *self.memory, size.max(1), align, relocs, kind)?
+            }
             Init::Bytes { ref contents } => CompiledBlob::new(
                 &mut *self.memory,
-                if contents.is_empty() { &[0] } else { &contents[..] },
+                if contents.is_empty() {
+                    &[0]
+                } else {
+                    &contents[..]
+                },
                 align,
                 relocs,
                 kind,
@@ -581,7 +579,11 @@ pub(crate) fn lookup_with_dlsym(name: &str) -> Option<*const u8> {
     let c_str = CString::new(name).unwrap();
     let c_str_ptr = c_str.as_ptr();
     let sym = unsafe { libc::dlsym(libc::RTLD_DEFAULT, c_str_ptr) };
-    if sym.is_null() { None } else { Some(sym as *const u8) }
+    if sym.is_null() {
+        None
+    } else {
+        Some(sym as *const u8)
+    }
 }
 
 #[cfg(windows)]
