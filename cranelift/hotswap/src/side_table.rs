@@ -107,7 +107,10 @@ impl SideTable {
 
     /// Atomically load the current fn-pointer-as-u64 for `funcid`.
     /// Returns 0 if no value has been stored yet.
-    #[allow(dead_code, reason = "public API; used by tests, may be used by external consumers")]
+    #[allow(
+        dead_code,
+        reason = "public API; used by tests, may be used by external consumers"
+    )]
     pub fn load(&self, funcid: u32) -> u64 {
         // SAFETY: slot_ptr returns a valid pointer to a slot within this table.
         unsafe { (*self.slot_ptr(funcid)).load(Ordering::Acquire) }
