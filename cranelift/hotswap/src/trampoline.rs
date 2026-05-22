@@ -8,7 +8,10 @@
 //!
 //! Encoding is per-arch. v0 ships aarch64; x86_64 lands in task #16.
 
-#![allow(dead_code)] // x86_64 path may be unused on aarch64 builds and vice-versa
+#![allow(
+    dead_code,
+    reason = "x86_64 path may be unused on aarch64 builds and vice-versa"
+)]
 
 #[cfg(target_arch = "aarch64")]
 pub const TRAMPOLINE_SIZE: usize = 24;
