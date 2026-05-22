@@ -105,7 +105,7 @@ impl JITBuilder {
         self
     }
 
-    /// Set the memory provider for the module. Defaults to [`SystemMemoryProvider`].
+    /// Set the memory provider for the module. Defaults to [`crate::SystemMemoryProvider`].
     pub fn memory_provider(&mut self, provider: Box<dyn JITMemoryProvider + Send>) -> &mut Self {
         self.memory = Some(provider);
         self
